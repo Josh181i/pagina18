@@ -914,8 +914,12 @@ function renderCreatorUpload(main) {
     const signupBtn = main.querySelector("#creator-signup-btn");
     const loginBtn = main.querySelector("#creator-login-btn");
 
-    signupBtn.onclick = () => window.location.href = resolveHref("register");
-    loginBtn.onclick = () => window.location.href = resolveHref("login");
+    function navigateTo(path) {
+      window.location.href = resolveHref(path.substring(1));
+    }
+
+    signupBtn.onclick = () => navigateTo("/register");
+    loginBtn.onclick = () => navigateTo("/login");
 
     return;
   }
